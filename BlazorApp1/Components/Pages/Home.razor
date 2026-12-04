@@ -1,0 +1,93 @@
+﻿@page "/"
+
+<PageTitle>Sapphire Holidays GEO Audit</PageTitle>
+
+<div class="home-dashboard">
+    <header class="page-header">
+        <h1>Sapphire Holidays GEO Audit Platform</h1>
+        <p class="page-intro">We use AI-powered insights to understand how your website can be easier to find and improve</p>
+    </header>
+
+<div class="website-picker">
+      <label class="visually-hidden" for="website-select">Select a website to audit</label>
+      <h3>Select a website</h3>
+      <select id="website-select" @bind="SelectedWebsite">
+          <option value="boutique-retreats.co.uk">boutique-retreats.co.uk</option>
+          <option value="aspect-holidays.co.uk">aspect-holidays.co.uk</option>
+          <option value="classic.co.uk">classic.co.uk</option>
+      </select>
+  </div>
+
+ <section class="metrics" aria-labelledby="metrics-title">
+    <h2 class="section-title" id="metrics-title">Key metrics reported</h2>
+    <div class="metric-grid">
+        @foreach (var metric in CurrentMetrics)
+        {
+        <article class="metric" style="@GetChartStyle(metric)">
+             <h3>@metric.Name</h3>
+             <div class="metric-chart" role="img" tabindex="0" aria-label="@($"{metric.Name}: {metric.Score}% achieved, {100 - metric.Score}% remaining")">
+                <span class="chart-tooltip">@metric.Score%</span>
+             </div>
+             <div class="metric-legend" aria-hidden="true">
+                 <span><i class="legend-swatch achieved"></i>Searches: @metric.Score%</span>
+                  <span><i class="legend-swatch remaining"></i>Non searches: @(100 - metric.Score)%</span>
+             </div>
+       </article>
+            }
+        </div>
+    </section>
+
+    <section class="recommendations" aria-labelledby="recommendations-title">
+        <div class="section-heading">
+            <h2 id="recommendations-title">Recommendations</h2>
+        </div>
+        <ul>
+            <li>Make sure AI bots are not blocked, such as AI crawlers.</li>
+            <li>Increase your digital presence so AI can find your website.</li>
+            <li>Build a stronger presence across third-party websites and social channels.</li>
+        </ul>
+    </section>
+</div>
+
+<section class="trend-section" aria-labelledby="trend-title">
+    <div class="section-heading">
+        <h2 id="trend-title">Rate of improvement</h2>
+    </div>
+    <div class="trend-chart-container">
+        <svg class="trend-chart" data-trend-chart viewBox="0 0 720 300" role="img" aria-labelledby="trend-chart-title trend-chart-description">
+        </svg>
+    </div>
+    <ul class="trend-legend" aria-label="Chart series">
+    </ul>
+</section>
+
+@code {
+    private static readonly IReadOnlyDictionary<string, Metric[]> AuditData = new Dictionary<string, Metric[]>
+    {
+        ["boutique-retreats.co.uk"] =
+        [
+            new("Technical", 82, "#147d83"),
+            new("Entities", 74, "#4f6bed"),
+            new("Content", 68, "#e69b35"),
+            new("Authority", 55, "#8a63b8")
+        ],
+        ["aspect-holidays.co.uk"] =
+        [
+            new("Technical", 91, "#147d83"),
+            new("Entities", 63, "#4f6bed"),
+            new("Content", 79, "#e69b35"),
+            new("Authority", 70, "#8a63b8")
+        ]
+    };
+
+    private string SelectedWebsite { get; set; } = "boutique-retreats.co.uk";
+
+    private IReadOnlyList<Metric> CurrentMetrics => AuditData[SelectedWebsite];
+
+    private static string GetChartStyle(Metric metric) => $"--score: {metric.Score}%; --metric-color: {metric.Color};";
+
+    private sealed record Metric(string Name, int Score, string Color);
+}
+
+<script type="module" src="@Assets["Components/Pages/Home.razor.js"]"></script>
+
