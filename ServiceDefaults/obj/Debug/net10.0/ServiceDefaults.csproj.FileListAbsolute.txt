@@ -1,0 +1,14 @@
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\bin\Debug\net10.0\ServiceDefaults.deps.json
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\bin\Debug\net10.0\ServiceDefaults.dll
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\bin\Debug\net10.0\ServiceDefaults.pdb
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.csproj.AssemblyReference.cache
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.AssemblyInfoInputs.cache
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.AssemblyInfo.cs
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.csproj.CoreCompileInputs.cache
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.sourcelink.json
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.dll
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\refint\ServiceDefaults.dll
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceDefaults.pdb
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ref\ServiceDefaults.dll
+C:\Users\kayle\OneDrive - University of Plymouth\Github Repositories\COMP2003-Team22\ServiceDefaults\obj\Debug\net10.0\ServiceD.0EEDC248.Up2Date
