@@ -10,16 +10,16 @@ const auditHistories = {
         [45, 49, 53, 56, 60, 63],
         [56, 61, 66, 70, 75, 79],
         [50, 54, 59, 63, 67, 70]
-    ]
+    ],
+    "classic.co.uk": [
+        [65, 70, 74, 78, 82, 86],
+        [55, 60, 64, 68, 72, 76],
+        [48, 52, 56, 60, 64, 68],
+        [40, 44, 48, 52, 56, 60],
+    ],
 };
 
 const svgNamespace = "http://www.w3.org/2000/svg";
-const chart = document.querySelector("[data-trend-chart]");
-const websiteSelector = document.querySelector("#website-select");
-
-if (!chart || !websiteSelector) {
-    throw new Error("The home page trend chart or website selector could not be found.");
-}
 
 function createSvgElement(name, attributes = {}) {
     const element = document.createElementNS(svgNamespace, name);
@@ -29,13 +29,15 @@ function createSvgElement(name, attributes = {}) {
     return element;
 }
 
-function renderTrendChart() {
-    const history = auditHistories[websiteSelector.value];
+export function renderTrendChart(chart, website) {
+    const history = auditHistories[website];
     if (!history) {
-        throw new Error(`No monthly trend data is configured for ${websiteSelector.value}.`);
+        throw new Error(`No monthly trend data is configured for ${website}.`);
     }
 
-    const scores = [0, 27, 46, 54, 65, 84];
+    const scores = history[0].map((_, monthIndex) =>
+        history.reduce((total, series) => total + series[monthIndex], 0) / history.length
+    );
     const today = new Date();
     const months = Array.from({ length: 6 }, (_, index) =>
         new Intl.DateTimeFormat("en", { month: "short" }).format(
@@ -131,8 +133,5 @@ function renderTrendChart() {
         averageLine.append(point);
     });
     chart.append(averageLine);
-    chart.setAttribute("aria-label", `Average score by month for ${websiteSelector.value}`);
+    chart.setAttribute("aria-label", `Average score by month for ${website}`);
 }
-
-websiteSelector.addEventListener("change", renderTrendChart);
-renderTrendChart();

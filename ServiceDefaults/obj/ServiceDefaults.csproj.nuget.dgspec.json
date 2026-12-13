@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj": {}
+    "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj": {}
   },
   "projects": {
-    "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj": {
+    "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj",
+        "projectUniqueName": "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj",
         "projectName": "ServiceDefaults",
-        "projectPath": "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj",
-        "packagesPath": "C:\\Users\\kayle\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\ServiceDefaults\\obj\\",
+        "projectPath": "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\ServiceDefaults\\ServiceDefaults.csproj",
+        "packagesPath": "C:\\Users\\ajb4m\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\ServiceDefaults\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\kayle\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\ajb4m\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],

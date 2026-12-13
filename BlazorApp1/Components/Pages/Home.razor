@@ -1,4 +1,7 @@
 ﻿@page "/"
+@rendermode InteractiveServer
+@implements IAsyncDisposable
+@inject IJSRuntime JS
 
 <PageTitle>Sapphire Holidays GEO Audit</PageTitle>
 
@@ -11,7 +14,7 @@
 <div class="website-picker">
       <label class="visually-hidden" for="website-select">Select a website to audit</label>
       <h3>Select a website</h3>
-      <select id="website-select" @bind="SelectedWebsite">
+      <select id="website-select" @bind="SelectedWebsite" @bind:after="WebsiteSelectionChanged">
           <option value="boutique-retreats.co.uk">boutique-retreats.co.uk</option>
           <option value="aspect-holidays.co.uk">aspect-holidays.co.uk</option>
           <option value="classic.co.uk">classic.co.uk</option>
@@ -54,7 +57,7 @@
         <h2 id="trend-title">Rate of improvement</h2>
     </div>
     <div class="trend-chart-container">
-        <svg class="trend-chart" data-trend-chart viewBox="0 0 720 300" role="img" aria-labelledby="trend-chart-title trend-chart-description">
+        <svg @ref="_trendChart" class="trend-chart" data-trend-chart viewBox="0 0 720 300" role="img" aria-labelledby="trend-chart-title trend-chart-description">
         </svg>
     </div>
     <ul class="trend-legend" aria-label="Chart series">
@@ -77,17 +80,53 @@
             new("Entities", 63, "#4f6bed"),
             new("Content", 79, "#e69b35"),
             new("Authority", 70, "#8a63b8")
+        ],
+        ["classic.co.uk"] =
+        [
+            new("Technical", 86, "#147d83"),
+            new("Entities", 76, "#4f6bed"),
+            new("Content", 68, "#e69b35"),
+            new("Authority", 60, "#8a63b8")
         ]
     };
 
     private string SelectedWebsite { get; set; } = "boutique-retreats.co.uk";
+    private ElementReference _trendChart;
+    private IJSObjectReference? _trendModule;
 
     private IReadOnlyList<Metric> CurrentMetrics => AuditData[SelectedWebsite];
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _trendModule = await JS.InvokeAsync<IJSObjectReference>("import", "./Components/Pages/Home.razor.js");
+            await RenderTrendChartAsync();
+        }
+    }
+
+    private async Task WebsiteSelectionChanged()
+    {
+        await RenderTrendChartAsync();
+    }
+
+    private async Task RenderTrendChartAsync()
+    {
+        if (_trendModule is not null)
+        {
+            await _trendModule.InvokeVoidAsync("renderTrendChart", _trendChart, SelectedWebsite);
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_trendModule is not null)
+        {
+            await _trendModule.DisposeAsync();
+        }
+    }
 
     private static string GetChartStyle(Metric metric) => $"--score: {metric.Score}%; --metric-color: {metric.Color};";
 
     private sealed record Metric(string Name, int Score, string Color);
 }
-
-<script type="module" src="@Assets["Components/Pages/Home.razor.js"]"></script>
-
