@@ -18,6 +18,9 @@
           <option value="boutique-retreats.co.uk">boutique-retreats.co.uk</option>
           <option value="aspect-holidays.co.uk">aspect-holidays.co.uk</option>
           <option value="classic.co.uk">classic.co.uk</option>
+          <option value="uniquehideaways.com/">uniquehideaways.com</option>
+          <option value="www.islandescapes.im/">www.islandescapes.im/</option>
+          <option value="pureuk.co.uk/">pureuk.co.uk/</option>
       </select>
   </div>
 
@@ -45,9 +48,10 @@
             <h2 id="recommendations-title">Recommendations</h2>
         </div>
         <ul>
-            <li>Make sure AI bots are not blocked, such as AI crawlers.</li>
-            <li>Increase your digital presence so AI can find your website.</li>
-            <li>Build a stronger presence across third-party websites and social channels.</li>
+            @foreach (var recommendation in CurrentRecommendations)
+            {
+                <li>@recommendation</li>
+            }
         </ul>
     </section>
 </div>
@@ -90,11 +94,54 @@
         ]
     };
 
+    private static readonly IReadOnlyDictionary<string, string[]> Recommendations = new Dictionary<string, string[]>
+    {
+        ["boutique-retreats.co.uk"] =
+        [
+            "Make sure AI bots are not blocked, such as AI crawlers.",
+            "Increase your digital presence so AI can find your website.",
+            "Build a stronger presence across third-party websites and social channels."
+        ],
+        ["aspect-holidays.co.uk"] =
+        [
+            "Add detailed destination guides to strengthen your holiday content.",
+            "Improve internal links between accommodation and destination pages.",
+            "Earn mentions from trusted travel publishers and local tourism sites."
+        ],
+        ["classic.co.uk"] =
+        [
+            "Add structured data to make holiday listings easier for search engines to interpret.",
+            "Refresh older property descriptions with useful, specific details.",
+            "Improve page speed and mobile usability across the booking journey."
+        ],
+        ["uniquehideaways.com/"] =
+        [
+            "Highlight the distinctive features of each property in page titles and descriptions.",
+            "Publish expert advice about planning stays in unique destinations.",
+            "Seek links and reviews from relevant travel and accommodation websites."
+        ],
+        ["www.islandescapes.im/"] =
+        [
+            "Create helpful guides to the Isle of Man and its local attractions.",
+            "Ensure every accommodation page has clear, original descriptions and images.",
+            "Strengthen visibility with links from local businesses and tourism organisations."
+        ],
+        ["pureuk.co.uk/"] =
+        [
+            "Organise property pages into clear destination categories.",
+            "Add frequently asked questions about booking and holiday locations.",
+            "Make contact and booking information easy to find on mobile devices."
+        ]
+    };
+
     private string SelectedWebsite { get; set; } = "boutique-retreats.co.uk";
     private ElementReference _trendChart;
     private IJSObjectReference? _trendModule;
+    private Metric[]? _selectedMetrics;
+    private int[][]? _selectedTrendHistory;
 
-    private IReadOnlyList<Metric> CurrentMetrics => AuditData[SelectedWebsite];
+    private IReadOnlyList<Metric> CurrentMetrics => _selectedMetrics ?? AuditData[SelectedWebsite];
+    private IReadOnlyList<string> CurrentRecommendations => Recommendations[SelectedWebsite];
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -107,14 +154,46 @@
 
     private async Task WebsiteSelectionChanged()
     {
+        if (AuditData.ContainsKey(SelectedWebsite))
+        {
+            _selectedMetrics = null;
+            _selectedTrendHistory = null;
+        }
+        else
+        {
+            _selectedMetrics = CreateRandomMetrics();
+            _selectedTrendHistory = CreateRandomHistory(_selectedMetrics);
+        }
+
         await RenderTrendChartAsync();
     }
+
+    private static Metric[] CreateRandomMetrics() =>
+    [
+        new("Technical", Random.Shared.Next(40, 96), "#147d83"),
+        new("Entities", Random.Shared.Next(40, 96), "#4f6bed"),
+        new("Content", Random.Shared.Next(40, 96), "#e69b35"),
+        new("Authority", Random.Shared.Next(40, 96), "#8a63b8")
+    ];
+
+    private static int[][] CreateRandomHistory(IReadOnlyList<Metric> metrics) =>
+        metrics.Select(metric =>
+        {
+            var history = new int[6];
+            for (var month = 0; month < history.Length - 1; month++)
+            {
+                history[month] = Math.Clamp(metric.Score + Random.Shared.Next(-25, 26), 0, 100);
+            }
+
+            history[^1] = metric.Score;
+            return history;
+        }).ToArray();
 
     private async Task RenderTrendChartAsync()
     {
         if (_trendModule is not null)
         {
-            await _trendModule.InvokeVoidAsync("renderTrendChart", _trendChart, SelectedWebsite);
+            await _trendModule.InvokeVoidAsync("renderTrendChart", _trendChart, SelectedWebsite, _selectedTrendHistory);
         }
     }
 

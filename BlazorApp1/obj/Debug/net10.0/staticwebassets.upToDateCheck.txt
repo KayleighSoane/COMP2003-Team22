@@ -1,5 +1,5 @@
-C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.server.js
-C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\build\..\_framework\blazor.web.js
+C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\build\..\_framework\blazor.server.js
+C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\build\..\_framework\blazor.web.js
 Components\Layout\ReconnectModal.razor.js
 Components\Pages\Home.razor.js
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap.rtl.min.css.map
@@ -25,7 +25,7 @@ C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\Components\Layout\ReconnectModal.razor.js
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\js\bootstrap.min.js.map
-C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.server.js
+C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\_framework\blazor.server.js
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\js\bootstrap.bundle.js
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap.min.css.map
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.min.css
@@ -39,7 +39,7 @@ C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\js\chart.js
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css.map
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.rtl.css
-C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.15\_framework\blazor.web.js
+C:\Users\ajb4m\.nuget\packages\microsoft.aspnetcore.app.internal.assets\10.0.16\_framework\blazor.web.js
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\css\bootstrap-utilities.css
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\wwwroot\lib\bootstrap\dist\js\bootstrap.esm.js.map

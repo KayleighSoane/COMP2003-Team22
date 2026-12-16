@@ -290,7 +290,6 @@ C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\n
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\scopedcss\Components\Pages\Home.razor.rz.scp.css
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\scopedcss\bundle\BlazorApp1.styles.css
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\scopedcss\projectbundle\BlazorApp1.bundle.scp.css
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\rrbz53fprj-{0}-tchfgznwy8-tchfgznwy8.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\zcg2n29wsy-{0}-xv078ddifz-xv078ddifz.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\6qya1t2u31-{0}-l5zoddpila-l5zoddpila.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\qxwql1neu8-{0}-5ipweew5fc-5ipweew5fc.gz
@@ -339,11 +338,7 @@ C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\n
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\qscrdbck2h-{0}-h1s4sie4z3-h1s4sie4z3.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\8c0vo78edo-{0}-63fj8s7r0e-63fj8s7r0e.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\kbo6ifbju6-{0}-0j3bgjxly4-0j3bgjxly4.gz
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\nf4c47u585-{0}-v1vy2to33n-v1vy2to33n.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\ji2b4vgiux-{0}-08qcles8f6-08qcles8f6.gz
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\uyw8evw5v6-{0}-ysew0n4kjn-ysew0n4kjn.gz
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\tefv0zeckk-{0}-whefm3rrpu-whefm3rrpu.gz
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\knsgek38oy-{0}-kyitu4x8cy-kyitu4x8cy.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\staticwebassets.build.json
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\staticwebassets.build.json.cache
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\staticwebassets.development.json
@@ -356,6 +351,11 @@ C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\n
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\BlazorApp1.pdb
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\BlazorApp1.genruntimeconfig.cache
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\ref\BlazorApp1.dll
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\72dyadunfz-{0}-uhr62t6bp6-uhr62t6bp6.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\fe95vulehx-{0}-q4c3c4ty8o-q4c3c4ty8o.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\e76fe7a2nx-{0}-q4c3c4ty8o-q4c3c4ty8o.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\rrbz53fprj-{0}-rjdcloqhyr-rjdcloqhyr.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\nf4c47u585-{0}-j1ysqm8v3j-j1ysqm8v3j.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\uyw8evw5v6-{0}-s4lgjzma9z-s4lgjzma9z.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\tefv0zeckk-{0}-69gtqladhm-69gtqladhm.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\knsgek38oy-{0}-0syq2vmvi6-0syq2vmvi6.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\72dyadunfz-{0}-dlld264ls3-dlld264ls3.gz

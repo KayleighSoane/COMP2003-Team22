@@ -29,8 +29,8 @@ function createSvgElement(name, attributes = {}) {
     return element;
 }
 
-export function renderTrendChart(chart, website) {
-    const history = auditHistories[website];
+export function renderTrendChart(chart, website, randomHistory = null) {
+    const history = randomHistory ?? auditHistories[website];
     if (!history) {
         throw new Error(`No monthly trend data is configured for ${website}.`);
     }
