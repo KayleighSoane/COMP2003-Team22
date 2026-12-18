@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="AnalysisEngine/AnalysisEngine.csproj" Id="22889a55-3ab8-4b27-96a1-2cab1f96d807" />
   <Project Path="BlazorApp1/BlazorApp1.csproj" />
   <Project Path="ServiceDefaults/ServiceDefaults.csproj" Id="554c43c3-6c66-4564-8849-6b76b808cc54" />
 </Solution>
