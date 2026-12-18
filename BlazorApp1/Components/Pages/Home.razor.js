@@ -32,18 +32,13 @@ function createSvgElement(name, attributes = {}) {
 export function renderTrendChart(chart, website, randomHistory = null) {
     const history = randomHistory ?? auditHistories[website];
     if (!history) {
-        throw new Error(`No monthly trend data is configured for ${website}.`);
+        throw new Error(`No trend data is configured for ${website}.`);
     }
 
-    const scores = history[0].map((_, monthIndex) =>
-        history.reduce((total, series) => total + series[monthIndex], 0) / history.length
+    const scores = history[0].map((_, auditIndex) =>
+        history.reduce((total, series) => total + series[auditIndex], 0) / history.length
     );
-    const today = new Date();
-    const months = Array.from({ length: 6 }, (_, index) =>
-        new Intl.DateTimeFormat("en", { month: "short" }).format(
-            new Date(today.getFullYear(), today.getMonth() - 5 + index, 1)
-        )
-    );
+    const audits = Array.from({ length: scores.length }, (_, index) => `Audit ${index + 1}`);
     const left = 88;
     const right = 700;
     const top = 20;
@@ -73,14 +68,14 @@ export function renderTrendChart(chart, website, randomHistory = null) {
         grid.append(label);
     }
 
-    months.forEach((month, index) => {
+    audits.forEach((audit, index) => {
         const label = createSvgElement("text", {
             class: "trend-axis-label",
             x: xFor(index),
             y: 264,
             "text-anchor": "middle"
         });
-        label.textContent = month;
+        label.textContent = audit;
         grid.append(label);
     });
 
@@ -90,7 +85,7 @@ export function renderTrendChart(chart, website, randomHistory = null) {
         y: 292,
         "text-anchor": "middle"
     });
-    xAxisTitle.textContent = "Months";
+    xAxisTitle.textContent = "Recent audits";
     grid.append(xAxisTitle);
 
     const yAxisTitle = createSvgElement("text", {
@@ -128,10 +123,10 @@ export function renderTrendChart(chart, website, randomHistory = null) {
             fill: "#147d83"
         });
         const title = createSvgElement("title");
-        title.textContent = `${months[index]} average score: ${score.toFixed(1)}%`;
+        title.textContent = `${audits[index]} average score: ${score.toFixed(1)}%`;
         point.append(title);
         averageLine.append(point);
     });
     chart.append(averageLine);
-    chart.setAttribute("aria-label", `Average score by month for ${website}`);
+    chart.setAttribute("aria-label", `Average score by recent audit for ${website}`);
 }

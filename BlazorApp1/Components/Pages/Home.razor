@@ -1,4 +1,4 @@
-﻿@page "/"
+﻿@page "/home"
 @rendermode InteractiveServer
 @implements IAsyncDisposable
 @inject IJSRuntime JS
@@ -12,16 +12,24 @@
     </header>
 
 <div class="website-picker">
-      <label class="visually-hidden" for="website-select">Select a website to audit</label>
       <h3>Select a website</h3>
-      <select id="website-select" @bind="SelectedWebsite" @bind:after="WebsiteSelectionChanged">
-          <option value="boutique-retreats.co.uk">boutique-retreats.co.uk</option>
-          <option value="aspect-holidays.co.uk">aspect-holidays.co.uk</option>
-          <option value="classic.co.uk">classic.co.uk</option>
-          <option value="uniquehideaways.com/">uniquehideaways.com</option>
-          <option value="www.islandescapes.im/">www.islandescapes.im/</option>
-          <option value="pureuk.co.uk/">pureuk.co.uk/</option>
-      </select>
+      <div class="website-picker-controls">
+          <form class="website-search" @onsubmit="AddWebsite" @onsubmit:preventDefault>
+              <label class="visually-hidden" for="website-search">Enter a website URL</label>
+              <input id="website-search" type="text" placeholder="Enter a website URL" @bind="WebsiteSearch" @bind:event="oninput" required />
+              <button type="submit">Add</button>
+          </form>
+
+          <label class="website-select">
+              <span class="visually-hidden">Select a website to audit</span>
+              <select id="website-select" @bind="SelectedWebsite" @bind:after="WebsiteSelectionChanged">
+                  @foreach (var website in AvailableWebsites)
+                  {
+                      <option value="@website">@website</option>
+                  }
+              </select>
+          </label>
+      </div>
   </div>
 
  <section class="metrics" aria-labelledby="metrics-title">
@@ -134,14 +142,34 @@
         ]
     };
 
+    private static readonly string[] DefaultWebsites =
+    [
+        "boutique-retreats.co.uk",
+        "aspect-holidays.co.uk",
+        "classic.co.uk",
+        "uniquehideaways.com/",
+        "www.islandescapes.im/",
+        "pureuk.co.uk/"
+    ];
+
+    private readonly List<string> _additionalWebsites = [];
+    private readonly Dictionary<string, (Metric[] Metrics, int[][] History)> _generatedAudits = new(StringComparer.OrdinalIgnoreCase);
     private string SelectedWebsite { get; set; } = "boutique-retreats.co.uk";
+    private string WebsiteSearch { get; set; } = string.Empty;
     private ElementReference _trendChart;
     private IJSObjectReference? _trendModule;
     private Metric[]? _selectedMetrics;
     private int[][]? _selectedTrendHistory;
 
+    private IEnumerable<string> AvailableWebsites => DefaultWebsites.Concat(_additionalWebsites);
     private IReadOnlyList<Metric> CurrentMetrics => _selectedMetrics ?? AuditData[SelectedWebsite];
-    private IReadOnlyList<string> CurrentRecommendations => Recommendations[SelectedWebsite];
+    private IReadOnlyList<string> CurrentRecommendations => Recommendations.TryGetValue(SelectedWebsite, out var recommendations)
+        ? recommendations
+        : [
+            "Review the website's technical setup and ensure it is accessible to search engines.",
+            "Improve the site's content and structure so it is easier to discover.",
+            "Build authority through useful content and trusted external references."
+        ];
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
@@ -152,9 +180,35 @@
         }
     }
 
+    private async Task AddWebsite()
+    {
+        var website = WebsiteSearch.Trim();
+        if (website.Length == 0)
+        {
+            return;
+        }
+
+        if (!AvailableWebsites.Contains(website, StringComparer.OrdinalIgnoreCase))
+        {
+            _additionalWebsites.Add(website);
+        }
+
+        SelectedWebsite = website;
+        _selectedMetrics = CreateRandomMetrics();
+        _selectedTrendHistory = CreateRandomHistory(_selectedMetrics);
+        _generatedAudits[website] = (_selectedMetrics, _selectedTrendHistory);
+        WebsiteSearch = string.Empty;
+        await RenderTrendChartAsync();
+    }
+
     private async Task WebsiteSelectionChanged()
     {
-        if (AuditData.ContainsKey(SelectedWebsite))
+        if (_generatedAudits.TryGetValue(SelectedWebsite, out var generatedAudit))
+        {
+            _selectedMetrics = generatedAudit.Metrics;
+            _selectedTrendHistory = generatedAudit.History;
+        }
+        else if (AuditData.ContainsKey(SelectedWebsite))
         {
             _selectedMetrics = null;
             _selectedTrendHistory = null;
@@ -163,6 +217,7 @@
         {
             _selectedMetrics = CreateRandomMetrics();
             _selectedTrendHistory = CreateRandomHistory(_selectedMetrics);
+            _generatedAudits[SelectedWebsite] = (_selectedMetrics, _selectedTrendHistory);
         }
 
         await RenderTrendChartAsync();

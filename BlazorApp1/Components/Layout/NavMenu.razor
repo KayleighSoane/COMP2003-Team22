@@ -1,10 +1,27 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@inject NavigationManager Navigation
+
+<div class="top-row ps-3 navbar navbar-dark">
     <a class="navbar-brand" href="">Sapphire Holidays GEO Audit</a>
-    <nav class="nav flex-row">
-        <div class="nav-item">
-            <NavLink class="nav-link" href="login">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Log Out
-            </NavLink>
-        </div>
-    </nav>
+    @if (ShowLogoutLink)
+    {
+        <nav class="nav flex-row">
+            <div class="nav-item">
+                <NavLink class="nav-link" href="login">
+                    <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Log Out
+                </NavLink>
+            </div>
+        </nav>
+    }
 </div>
+
+@code {
+    private bool ShowLogoutLink
+    {
+        get
+        {
+            var currentPath = Navigation.ToBaseRelativePath(Navigation.Uri).TrimEnd('/');
+            return !string.IsNullOrEmpty(currentPath)
+                && !string.Equals(currentPath, "login", StringComparison.OrdinalIgnoreCase);
+        }
+    }
+}
