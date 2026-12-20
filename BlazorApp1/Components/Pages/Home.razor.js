@@ -1,3 +1,4 @@
+//the trend chart is rendered using SVG elements, which are created and manipulated using JavaScript. The chart displays the average scores of recent audits for different websites, with grid lines, axis labels, and a line connecting the average scores.
 const auditHistories = {
     "boutique-retreats.co.uk": [
         [61, 66, 70, 72, 78, 82],
@@ -40,7 +41,7 @@ export function renderTrendChart(chart, website, randomHistory = null) {
     );
     const audits = Array.from({ length: scores.length }, (_, index) => `Audit ${index + 1}`);
     const left = 88;
-    const right = 700;
+    const right = 660;
     const top = 20;
     const bottom = 235;
     const xFor = (index) => left + index * (right - left) / (scores.length - 1);

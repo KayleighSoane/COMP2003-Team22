@@ -8,23 +8,23 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\kayle\\.nuget\\packages\\": {},
+    "C:\\Users\\ajb4m\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\AnalysisEngine\\AnalysisEngine.csproj",
+      "projectUniqueName": "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\AnalysisEngine\\AnalysisEngine.csproj",
       "projectName": "AnalysisEngine",
-      "projectPath": "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\AnalysisEngine\\AnalysisEngine.csproj",
-      "packagesPath": "C:\\Users\\kayle\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\kayle\\OneDrive - University of Plymouth\\Github Repositories\\COMP2003-Team22\\AnalysisEngine\\obj\\",
+      "projectPath": "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\AnalysisEngine\\AnalysisEngine.csproj",
+      "packagesPath": "C:\\Users\\ajb4m\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\ajb4m\\source\\repos\\KayleighSoane\\COMP2003-Team22\\AnalysisEngine\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\kayle\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\ajb4m\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -74,7 +74,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.101/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",

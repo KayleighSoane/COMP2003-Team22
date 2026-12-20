@@ -10,9 +10,8 @@
         <h1>Sapphire Holidays GEO Audit Platform</h1>
         <p class="page-intro">We use AI-powered insights to understand how your website can be easier to find and improve</p>
     </header>
-
+<!-- Website picker section -->
 <div class="website-picker">
-      <h3>Select a website</h3>
       <div class="website-picker-controls">
           <form class="website-search" @onsubmit="AddWebsite" @onsubmit:preventDefault>
               <label class="visually-hidden" for="website-search">Enter a website URL</label>
@@ -21,7 +20,7 @@
           </form>
 
           <label class="website-select">
-              <span class="visually-hidden">Select a website to audit</span>
+              <span>Select a website</span>
               <select id="website-select" @bind="SelectedWebsite" @bind:after="WebsiteSelectionChanged">
                   @foreach (var website in AvailableWebsites)
                   {
@@ -31,7 +30,7 @@
           </label>
       </div>
   </div>
-
+<!-- Metrics section -->
  <section class="metrics" aria-labelledby="metrics-title">
     <h2 class="section-title" id="metrics-title">Key metrics reported</h2>
     <div class="metric-grid">
@@ -50,7 +49,7 @@
             }
         </div>
     </section>
-
+    <!-- Recommendations section -->
     <section class="recommendations" aria-labelledby="recommendations-title">
         <div class="section-heading">
             <h2 id="recommendations-title">Recommendations</h2>
@@ -63,7 +62,7 @@
         </ul>
     </section>
 </div>
-
+<!-- Trend chart section -->
 <section class="trend-section" aria-labelledby="trend-title">
     <div class="section-heading">
         <h2 id="trend-title">Rate of improvement</h2>
@@ -75,7 +74,9 @@
     <ul class="trend-legend" aria-label="Chart series">
     </ul>
 </section>
+<!-- End of trend chart section -->
 
+<!-- Pie chart section -->
 @code {
     private static readonly IReadOnlyDictionary<string, Metric[]> AuditData = new Dictionary<string, Metric[]>
     {
@@ -102,6 +103,7 @@
         ]
     };
 
+    <!-- Recommendations section -->
     private static readonly IReadOnlyDictionary<string, string[]> Recommendations = new Dictionary<string, string[]>
     {
         ["boutique-retreats.co.uk"] =
@@ -142,6 +144,7 @@
         ]
     };
 
+    <!-- Default websites section -->
     private static readonly string[] DefaultWebsites =
     [
         "boutique-retreats.co.uk",
@@ -152,6 +155,7 @@
         "pureuk.co.uk/"
     ];
 
+    <!-- Private fields section -->
     private readonly List<string> _additionalWebsites = [];
     private readonly Dictionary<string, (Metric[] Metrics, int[][] History)> _generatedAudits = new(StringComparer.OrdinalIgnoreCase);
     private string SelectedWebsite { get; set; } = "boutique-retreats.co.uk";
@@ -171,6 +175,7 @@
             "Build authority through useful content and trusted external references."
         ];
 
+    <!-- Lifecycle methods section -->
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         if (firstRender)
@@ -180,6 +185,7 @@
         }
     }
 
+    <!-- Private methods section -->
     private async Task AddWebsite()
     {
         var website = WebsiteSearch.Trim();
@@ -201,6 +207,7 @@
         await RenderTrendChartAsync();
     }
 
+    <!-- Website selection change handler section -->
     private async Task WebsiteSelectionChanged()
     {
         if (_generatedAudits.TryGetValue(SelectedWebsite, out var generatedAudit))
@@ -223,6 +230,7 @@
         await RenderTrendChartAsync();
     }
 
+    <!-- Random data generation methods section -->
     private static Metric[] CreateRandomMetrics() =>
     [
         new("Technical", Random.Shared.Next(40, 96), "#147d83"),

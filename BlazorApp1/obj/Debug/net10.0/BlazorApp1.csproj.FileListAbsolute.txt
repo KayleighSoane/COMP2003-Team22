@@ -356,6 +356,6 @@ C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\n
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\uyw8evw5v6-{0}-s4lgjzma9z-s4lgjzma9z.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\tefv0zeckk-{0}-69gtqladhm-69gtqladhm.gz
 C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\knsgek38oy-{0}-0syq2vmvi6-0syq2vmvi6.gz
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\72dyadunfz-{0}-6uto0q0qyk-6uto0q0qyk.gz
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\fe95vulehx-{0}-sml5fs5x5e-sml5fs5x5e.gz
-C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\e76fe7a2nx-{0}-sml5fs5x5e-sml5fs5x5e.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\72dyadunfz-{0}-raj8c20sac-raj8c20sac.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\fe95vulehx-{0}-w6wilotcy3-w6wilotcy3.gz
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\BlazorApp1\obj\Debug\net10.0\compressed\e76fe7a2nx-{0}-w6wilotcy3-w6wilotcy3.gz

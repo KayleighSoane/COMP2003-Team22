@@ -1,0 +1,5 @@
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\AnalysisEngine\obj\Debug\net10.0\AnalysisEngine.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\AnalysisEngine\obj\Debug\net10.0\AnalysisEngine.AssemblyInfoInputs.cache
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\AnalysisEngine\obj\Debug\net10.0\AnalysisEngine.AssemblyInfo.cs
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\AnalysisEngine\obj\Debug\net10.0\AnalysisEngine.csproj.CoreCompileInputs.cache
+C:\Users\ajb4m\source\repos\KayleighSoane\COMP2003-Team22\AnalysisEngine\obj\Debug\net10.0\AnalysisEngine.sourcelink.json

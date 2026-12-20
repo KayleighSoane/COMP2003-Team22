@@ -44,21 +44,31 @@
 
 .website-picker-controls[b-x0adpbawup] {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
     gap: 0.75rem;
 }
 
 .website-search[b-x0adpbawup] {
+    display: contents;
+}
+
+.website-select[b-x0adpbawup] {
     display: flex;
     min-width: 0;
+    flex-direction: column;
     gap: 0.5rem;
+}
+
+.website-select span[b-x0adpbawup] {
+    font-weight: 600;
 }
 
 .website-picker input[b-x0adpbawup],
 .website-picker select[b-x0adpbawup] {
     display: block;
     width: 100%;
-    min-height: 3.25rem;
+    height: 3.25rem;
     border: 1px solid #b8c7ce;
     border-radius: 0.65rem;
     background-color: #fff;
@@ -82,7 +92,8 @@
 }
 
 .website-search button[b-x0adpbawup] {
-    min-height: 3.25rem;
+    width: 5rem;
+    height: 3.25rem;
     padding: 0.5rem 1rem;
     border: 1px solid var(--color-accent);
     border-radius: 0.65rem;

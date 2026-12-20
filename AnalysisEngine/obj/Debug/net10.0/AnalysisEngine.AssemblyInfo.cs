@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AnalysisEngine")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+49f21408f36691788056b24c271ddf2385262001")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f7ca6223797d0dc7aafbd80ad60edc15781c38dc")]
 [assembly: System.Reflection.AssemblyProductAttribute("AnalysisEngine")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AnalysisEngine")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
