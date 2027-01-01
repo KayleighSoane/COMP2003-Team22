@@ -18,7 +18,7 @@ var clientBrand = "Boutique Retreats";
 AiVisibilityAnalyzer analyzer = new AiVisibilityAnalyzer();
 var mentionFrequency = analyzer.CalculateMentionFrequency(responses, clientBrand);
 var citationFrequency = analyzer.CalculateCitationFrequency(responses, clientDomain);
-var VisibilityRecs = analyzer.AiVisibilityRecommendations(responses);
+var VisibilityReview = analyzer.AiVisibilityRecommendations(responses, clientBrand, clientDomain);
 
 Console.WriteLine($"Analysis Engine for {clientBrand} ({clientDomain})");
 Console.WriteLine("----------");
@@ -32,9 +32,11 @@ foreach (var response in responses)
 Console.WriteLine();
 Console.WriteLine($"Brand mention frequency: {mentionFrequency:F2}%");
 Console.WriteLine($"Citation frequency: {citationFrequency:F2}%");
+foreach (var feedback in VisibilityReview.feedback)
+    Console.WriteLine($"{feedback}");
 Console.WriteLine();
 Console.WriteLine($"AI Visibility Recommendations:");
-foreach (var recommendation in VisibilityRecs)
+foreach (var recommendation in VisibilityReview.recommendations)
     Console.WriteLine($"{recommendation}");
 
 public class AiDiscoverability { // How easily can your content be found by AI systems?
@@ -71,8 +73,8 @@ public class CompetitiveAnalysis { // How is your website performing compared to
     // Outrank rate: How often other websites rank higher than the client's in responses containing client's url
     // Calculate number of times client url is top rank. Calculate percentage of time client url isnt top rank.
 
-    // * Share of voice: how many prompts contain the client's url compared to number of other competitor urls. Calculate percentage of prompts that contain client url vs no. competitors.
-    // Checked across all JSON responses, total number of brand mentions, total number of responses mentioning client's url. calculate percentage
+    // * Share of voice: what sare of answers mention you at least once
+    // no. brand mentions / total number of all mentions
 
     // competitor diversity: Total number of competitors identified across all JSON responses to show market saturation
     // no. brand mentions / all mentions    

@@ -48,7 +48,7 @@ namespace AnalysisEngine.Services
                 normalizedUrl, // normalize the client domain to compare with normalized citation url
                 StringComparison.OrdinalIgnoreCase))); // check if normalized citation url matches normalized client domain
 
-            citationFrequency = responsesWithCitation / responses.Count * 100; // store the number of responses with citations for later use
+            citationFrequency = (double)responsesWithCitation / responses.Count * 100; // store the number of responses with citations for later use
             return citationFrequency; // calculation for citation frequency
         }
 
@@ -70,48 +70,63 @@ namespace AnalysisEngine.Services
 
 
         // need to identify if any responses return mention but not citation
-        public List<string> AiVisibilityRecommendations(IReadOnlyCollection<AiResponse> responses)
+        // recommendations arent very specific yet as the analysis is very basic.
+        public (List<string> feedback, List<string> recommendations) AiVisibilityRecommendations(IReadOnlyCollection<AiResponse> responses, string clientBrand, string clientDomain)
         {
             ArgumentNullException.ThrowIfNull(responses);
+ 
+            var recommendations = new List<string>(); // direct actions to take to improve visibility
+            var feedback = new List<string>(); // feedback based on analysis. separate to recommendations.
 
-            var recommendations = new List<string>();
-
-            if (responses.Count == 0) { 
+            if (responses.Count == 0)
+            {
                 recommendations.Add("No AI responses were available to analyze.");
-                return recommendations; 
+                return (feedback, recommendations);
             }
 
-            if (mentionFrequency < 50 || citationFrequency < 50)
+            foreach (var response in responses)
             {
-                if (mentionFrequency < 50)
+                var brandMentioned = response.BrandMentions.Any(mention => string.Equals(mention, clientBrand, StringComparison.OrdinalIgnoreCase));
+                var brandCited = response.Citations.Any(citation => string.Equals(NormalizeHost(citation.Url), NormalizeHost(clientDomain), StringComparison.OrdinalIgnoreCase));
+                var mentionedAndCited = brandMentioned && brandCited;
+
+                if (brandMentioned && !brandCited)
                 {
-                    recommendations.Add("-  Your brand is not being mentioned frequently enough in AI responses.");
-                    recommendations.Add("   Improve your brand's visibility by creating high-quality content that is relevant to your target audience and optimizing it for search engines.");
+                    feedback.Add("At least one platform mentions your brand but does not cite your website.");
+                    recommendations.Add("Review pages relevant to these prompts and check whether they provide clear, directly useful information to improve citation.");
+                    break; // only need to add this recommendation once, no need to check all responses
+                }
+                if (!brandMentioned && brandCited)
+                {
+                    feedback.Add("At least one platform cites your website but does not mention your brand.");
+                    recommendations.Add("Review pages relevant to these prompts and check whether they provide clear, directly useful information to improve brand mentions.");
+                    break; // only need to add this recommendation once, no need to check all responses
                 }
 
-                if (citationFrequency < 50)
-                {
-                    recommendations.Add("-  Your website is not being cited frequently enough by AI systems.");
-                    recommendations.Add("   Increase your website's authority by acquiring high-quality backlinks from reputable sources and ensuring your content is valuable and trustworthy.");
-                }
-
-            } else 
+            }
+            if (mentionFrequency == 0)
             {
-                recommendations.Add("-  Your brand and website are being mentioned and cited frequently in AI responses.");
-                recommendations.Add("   Continue to maintain your online presence and monitor your visibility to ensure it remains strong.");
+                feedback.Add("Your brand is never mentioned in the AI responses to these prompts.");
+                recommendations.Add("Review whether the site covers the topic behind these prompts. Consider creating or improving content that is directly relevant to these prompts to increase brand mentions.");
+            }
+            if (citationFrequency == 0)
+            {
+                feedback.Add("Your website is never cited in the AI responses to these prompts.");
+                recommendations.Add("Review whether the site covers the topic behind these prompts. Consider creating or improving content that is directly relevant to these prompts to increase citations.");
             }
 
             if (mentionFrequency > citationFrequency)
             {
-                recommendations.Add("-  Your brand is being mentioned more frequently than your website is being cited.");
-                recommendations.Add("   Focus on improving your website's visibility and authority to ensure it is properly recognized by AI systems.");
-            } else if (mentionFrequency < citationFrequency)
+                feedback.Add("Your brand is being mentioned more frequently than your website is being cited.");
+                recommendations.Add("Focus on improving your website's visibility and authority to ensure it is properly recognized by AI systems.");
+            } 
+            else if (mentionFrequency < citationFrequency)
             {
-                recommendations.Add("-  Your website is being cited more frequently than your brand is being mentioned.");
-                recommendations.Add("   Focus on increasing your brand's visibility and recognition to ensure it is properly associated with your website.");
+                feedback.Add("Your website is being cited more frequently than your brand is being mentioned.");
+                recommendations.Add("Focus on increasing your brand's visibility and recognition to ensure it is properly associated with your website.");
             }
 
-            return recommendations;
+            return (feedback, recommendations);
         }
     }
 }
