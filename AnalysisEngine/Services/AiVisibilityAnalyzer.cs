@@ -9,10 +9,7 @@ namespace AnalysisEngine.Services
         // show which prompts and ai platforms each result came from
         // generate a couple simple recommendations tied to the findings
 
-        private double mentionFrequency;
-        private double citationFrequency;
-
-        public double CalculateMentionFrequency(
+        public double CalculateMentionFrequency (
             IReadOnlyCollection<AiResponse> responses, string clientBrand) 
         {
             ArgumentNullException.ThrowIfNull(responses);
@@ -20,18 +17,32 @@ namespace AnalysisEngine.Services
 
             if (responses.Count == 0) { return 0; }
 
-            var responsesWithMention = responses.Count(response =>  // counts responses and identifies which contain the clients brand 
-            response.BrandMentions.Any(BrandMention => 
-            string.Equals(
-                BrandMention, 
-                clientBrand, 
-                StringComparison.OrdinalIgnoreCase))); // compares brands to client brand and returns true if they match
-               
-            mentionFrequency = (double)responsesWithMention / responses.Count * 100; // store the number of responses with mentions for later use
-            return mentionFrequency; // calculation for mention frequency
+            var responsesWithMention = 0;
+            
+            foreach (var response in responses)
+            {
+                var brandMentioned = false;
+
+                foreach (var mention in response.BrandMentions)
+                {
+                    if (string.Equals(
+                        mention,
+                        clientBrand,
+                        StringComparison.OrdinalIgnoreCase))
+                    { 
+                        brandMentioned = true;
+                        break;
+                    }
+                }
+                
+                if (brandMentioned) { responsesWithMention++; } // only count each response once even if multiple mentions
+            }
+                
+            return (double)responsesWithMention / responses.Count * 100; 
         }
 
-        public double CalculateCitationFrequency(
+
+        public double CalculateCitationFrequency (
             IReadOnlyCollection<AiResponse> responses, string clientDomain)
         {
             ArgumentNullException.ThrowIfNull(responses);
@@ -40,17 +51,30 @@ namespace AnalysisEngine.Services
             if (responses.Count == 0) { return 0; } 
 
             var normalizedUrl = NormalizeHost(clientDomain); // turns supplied url or domain into a variable that can be compared to normalized citation urls
+            var responsesWithCitation = 0;
 
-            var responsesWithCitation = responses.Count(response => // checks whether the normalized citation matches the normalized client
-            response.Citations.Any(citation =>
-            string.Equals(
-                NormalizeHost(citation.Url), // normalize the citation url to compare with normalized client domain
-                normalizedUrl, // normalize the client domain to compare with normalized citation url
-                StringComparison.OrdinalIgnoreCase))); // check if normalized citation url matches normalized client domain
+            foreach (var response in responses)
+            {
+                var brandCited = false;
 
-            citationFrequency = (double)responsesWithCitation / responses.Count * 100; // store the number of responses with citations for later use
-            return citationFrequency; // calculation for citation frequency
+                foreach (var citation in response.Citations)
+                {
+                    if (string.Equals(
+                        NormalizeHost(citation.Url), // normalize the citation url to compare with normalized client domain
+                        normalizedUrl, // 
+                        StringComparison.OrdinalIgnoreCase)) 
+                    {
+                        brandCited = true;
+                        break;
+                    }
+                }
+                    
+                if (brandCited) { responsesWithCitation++; } // only count each response once even if multiple citations
+            }
+
+            return (double)responsesWithCitation / responses.Count * 100;
         }
+
 
         private static string NormalizeHost(string urlOrDomain) // used to get the domain so all pages on a site are counted
         {
@@ -58,7 +82,7 @@ namespace AnalysisEngine.Services
                 ? urlOrDomain
                 : $"https://{urlOrDomain}";
 
-            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) // Uri parsea addresses and extracts www.host.com out of https://
+            if (!Uri.TryCreate(url, UriKind.Absolute, out var uri)) // Uri parses addresses and extracts www.host.com out of https://
                 { throw new ArgumentException($"Invalid URL or domain: {urlOrDomain}"); }
 
             var host = uri.Host.ToLowerInvariant();
@@ -69,14 +93,59 @@ namespace AnalysisEngine.Services
         }
 
 
+
+        public double CalculatePlatformCoverage(IReadOnlyCollection<AiResponse> responses, string clientBrand, IReadOnlyCollection<string> expectedPlatforms)
+        {
+            ArgumentNullException.ThrowIfNull(responses);
+            ArgumentException.ThrowIfNullOrWhiteSpace(clientBrand); // checks for nulls
+            ArgumentNullException.ThrowIfNull(expectedPlatforms);
+
+            if (responses.Count == 0 || expectedPlatforms.Count == 0) { return 0; } // prevents division error if no responses or no expected platforms are provided
+
+            var platformsMentionBrand = 0;
+
+            foreach (var platform in expectedPlatforms)
+            {
+                var thisPlatformMentioned = false;
+
+                foreach (var response in responses)
+                {
+                    if (string.Equals(
+                            response.Platform,
+                            platform,
+                            StringComparison.OrdinalIgnoreCase) &&
+                        response.BrandMentions.Any(mention =>
+                           string.Equals(
+                               mention,
+                               clientBrand,
+                               StringComparison.OrdinalIgnoreCase)
+                           )
+                        )
+                    {
+                        thisPlatformMentioned = true;
+                        break;
+                    }
+                }
+
+                if (thisPlatformMentioned) platformsMentionBrand++;
+
+            }
+
+            return (double)platformsMentionBrand / expectedPlatforms.Count * 100;
+        }
+
+
         // need to identify if any responses return mention but not citation
         // recommendations arent very specific yet as the analysis is very basic.
-        public (List<string> feedback, List<string> recommendations) AiVisibilityRecommendations(IReadOnlyCollection<AiResponse> responses, string clientBrand, string clientDomain)
+        public (List<string> feedback, List<string> recommendations) AiVisibilityRecommendations(IReadOnlyCollection<AiResponse> responses, string clientBrand, string clientDomain,
+            double mentionFrequency,
+            double citationFrequency,
+            double platformCoverage)
         {
             ArgumentNullException.ThrowIfNull(responses);
  
-            var recommendations = new List<string>(); // direct actions to take to improve visibility
-            var feedback = new List<string>(); // feedback based on analysis. separate to recommendations.
+            List<string> recommendations = []; // direct actions to take to improve visibility
+            List<string> feedback = []; // feedback based on analysis. separate to recommendations.
 
             if (responses.Count == 0)
             {
@@ -124,6 +193,11 @@ namespace AnalysisEngine.Services
             {
                 feedback.Add("Your website is being cited more frequently than your brand is being mentioned.");
                 recommendations.Add("Focus on increasing your brand's visibility and recognition to ensure it is properly associated with your website.");
+            }
+
+            if (platformCoverage < 50)
+            { 
+                recommendations.Add("Consider diversifying your content distribution and outreach strategies to increase visibility across more platforms.");
             }
 
             return (feedback, recommendations);

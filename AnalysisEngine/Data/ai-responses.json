@@ -31,9 +31,8 @@
     "model": "Dummy Model",
     "prompt": "What are the best coastal holidays in Cornwall?",
     "runDate": "2026-12-29",
-    "answerText": "Example answer mentioning Boutique Retreats, Cornwall Cottages and Cornwall Beaches as suggested holiday providers",
+    "answerText": "Example answer mentioning Cornwall Cottages and Cornwall Beaches as suggested holiday providers",
     "brandMentions": [
-      "Boutique Retreats",
       "Cornwall Cottages",
       "Cornwall Beaches"
     ],

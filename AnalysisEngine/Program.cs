@@ -14,11 +14,13 @@ var responses = await provider.GetAiResponsesAsync();
 
 var clientDomain = "boutique-retreats.co.uk";
 var clientBrand = "Boutique Retreats";
+List<string> expectedPlatforms = ["ExampleAI", "DummyAI", "MentionedNotCitedAI"]; // list of platforms should be known so platforms that return no responses are still counted
 
 AiVisibilityAnalyzer analyzer = new AiVisibilityAnalyzer();
 var mentionFrequency = analyzer.CalculateMentionFrequency(responses, clientBrand);
 var citationFrequency = analyzer.CalculateCitationFrequency(responses, clientDomain);
-var VisibilityReview = analyzer.AiVisibilityRecommendations(responses, clientBrand, clientDomain);
+var platformCoverage = analyzer.CalculatePlatformCoverage(responses, clientBrand, expectedPlatforms);
+var VisibilityReview = analyzer.AiVisibilityRecommendations(responses, clientBrand, clientDomain, mentionFrequency, platformCoverage, platformCoverage);
 
 Console.WriteLine($"Analysis Engine for {clientBrand} ({clientDomain})");
 Console.WriteLine("----------");
@@ -32,6 +34,7 @@ foreach (var response in responses)
 Console.WriteLine();
 Console.WriteLine($"Brand mention frequency: {mentionFrequency:F2}%");
 Console.WriteLine($"Citation frequency: {citationFrequency:F2}%");
+Console.WriteLine($"Platform coverage: {platformCoverage:F2}%");
 foreach (var feedback in VisibilityReview.feedback)
     Console.WriteLine($"{feedback}");
 Console.WriteLine();
@@ -50,9 +53,10 @@ public class ContentQuality { // Is the content strucutred in a way that is easi
 public class AiVisibility { // How often is your content being surfaced by AI systems?
     // analyses AI response data returned as JSON
 
-    // Platform coverage: How many platforms identify the user's website at least once ONLY USEFUL IF SET OF PLATFORMS IS KNOWN
+    // Platform coverage: How many platforms identify the user's website at least once in all prompts sent to them? ONLY USEFUL IF SET OF PLATFORMS IS KNOWN
     // Need to identify which platforms return the company in at least one response
     // Store total no. platforms, number of platforms that return the company, and calculate percentage
+    // identify which platforms?
 
     // Average ranking: What is the average ranking of the user's website across all platforms? ONLY EFFECTIVE IF RESPONSES ARE RANKED AND NOT JUST LISTED
     // Store rank from each response and calculate average
