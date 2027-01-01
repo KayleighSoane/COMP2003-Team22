@@ -16,8 +16,9 @@ var clientDomain = "boutique-retreats.co.uk";
 var clientBrand = "Boutique Retreats";
 
 AiVisibilityAnalyzer analyzer = new AiVisibilityAnalyzer();
-var brandMentionVisibility = analyzer.CalculateBrandMentionVisibility(responses, clientBrand);
+var mentionFrequency = analyzer.CalculateMentionFrequency(responses, clientBrand);
 var citationFrequency = analyzer.CalculateCitationFrequency(responses, clientDomain);
+var VisibilityRecs = analyzer.AiVisibilityRecommendations(responses);
 
 Console.WriteLine($"Analysis Engine for {clientBrand} ({clientDomain})");
 Console.WriteLine("----------");
@@ -29,8 +30,12 @@ foreach (var response in responses)
     Console.WriteLine($"{response.Platform}: {response.Prompt}");
 }
 Console.WriteLine();
-Console.WriteLine($"Brand mention visibility: {brandMentionVisibility:F2}%");
+Console.WriteLine($"Brand mention frequency: {mentionFrequency:F2}%");
 Console.WriteLine($"Citation frequency: {citationFrequency:F2}%");
+Console.WriteLine();
+Console.WriteLine($"AI Visibility Recommendations:");
+foreach (var recommendation in VisibilityRecs)
+    Console.WriteLine($"{recommendation}");
 
 public class AiDiscoverability { // How easily can your content be found by AI systems?
     // analyses crawler data returned as JSON
@@ -50,7 +55,7 @@ public class AiVisibility { // How often is your content being surfaced by AI sy
     // Average ranking: What is the average ranking of the user's website across all platforms? ONLY EFFECTIVE IF RESPONSES ARE RANKED AND NOT JUST LISTED
     // Store rank from each response and calculate average
 
-    // *Brand mention visibility: How often is the user's website mentioned across all platforms?
+    // *Mention Frequency: How often is the user's website mentioned across all platforms?
     // responses mentioning client's brand / total responses
 
     // *Citation frequency: How often is the user's website cited by AI systems?
