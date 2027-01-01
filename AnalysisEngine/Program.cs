@@ -2,6 +2,35 @@
 // Program.cs will contain the main entry point for the application and will be responsible for initializing and running the analysis engine.
 // start with starred metrics
 
+using AnalysisEngine.Data;
+using AnalysisEngine.Services;
+
+var provider = new DummyDataProvider();
+var responses = await provider.GetAiResponsesAsync();
+
+// client domain and brand will be hard-coded for prototype.
+// in full app, can be provided by user.
+// user may have to specifically provide company name separately from url
+
+var clientDomain = "boutique-retreats.co.uk";
+var clientBrand = "Boutique Retreats";
+
+AiVisibilityAnalyzer analyzer = new AiVisibilityAnalyzer();
+var brandMentionVisibility = analyzer.CalculateBrandMentionVisibility(responses, clientBrand);
+var citationFrequency = analyzer.CalculateCitationFrequency(responses, clientDomain);
+
+Console.WriteLine($"Analysis Engine for {clientBrand} ({clientDomain})");
+Console.WriteLine("----------");
+Console.WriteLine();
+Console.WriteLine($"Loaded {responses.Count} AI responses.");
+
+foreach (var response in responses)
+{
+    Console.WriteLine($"{response.Platform}: {response.Prompt}");
+}
+Console.WriteLine();
+Console.WriteLine($"Brand mention visibility: {brandMentionVisibility:F2}%");
+Console.WriteLine($"Citation frequency: {citationFrequency:F2}%");
 
 public class AiDiscoverability { // How easily can your content be found by AI systems?
     // analyses crawler data returned as JSON

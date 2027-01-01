@@ -1,0 +1,77 @@
+[
+  {
+    "platform": "ExampleAI",
+    "model": "Example Model",
+    "prompt": "What are the best coastal holidays in Cornwall?",
+    "runDate": "2026-12-29",
+    "answerText": "Example answer mentioning Boutique Retreats, Cornwall Holidays and Cornwall Beaches as suggested holiday providers",
+    "brandMentions": [
+      "Cornwall Holidays",
+      "Cornwall Beaches",
+      "Boutique Retreats"
+    ],
+    "citations": [
+      {
+        "url": "https://www.example.com/cornwall-holidays",
+        "rank": 1
+      },
+      {
+        "url": "https://www.example.com/cornwall-beaches",
+        "rank": 2
+      },
+      {
+        "url": "https://boutique-retreats.co.uk",
+        "rank": 3
+      }
+    ]
+  },
+
+  {
+    "platform": "DummyAI",
+    "model": "Dummy Model",
+    "prompt": "What are the best coastal holidays in Cornwall?",
+    "runDate": "2026-12-29",
+    "answerText": "Example answer mentioning Boutique Retreats, Cornwall Cottages and Cornwall Beaches as suggested holiday providers",
+    "brandMentions": [
+      "Boutique Retreats",
+      "Cornwall Cottages",
+      "Cornwall Beaches"
+    ],
+    "citations": [
+      {
+        "url": "https://boutique-retreats.co.uk",
+        "rank": 1
+      },
+      {
+        "url": "https://www.example.com/cornwall-cottages",
+        "rank": 2
+      },
+      {
+        "url": "https://www.example.com/cornwall-beaches",
+        "rank": 3
+      }
+    ]
+  },
+  {
+    "platform": "MentionedNotCitedAI", 
+    "model": "Not Cited Model",
+    "prompt": "What are the best coastal holidays in Cornwall?",
+    "runDate": "2026-12-29",
+    "answerText": "Example answer mentioning Boutique Retreats, Cornwall Cottages and Cornwall Holidays as suggested holiday providers",
+    "brandMentions": [
+      "Boutique Retreats",
+      "Cornwall Cottages",
+      "Cornwall Holidays"
+    ],
+    "citations": [
+      {
+        "url": "https://www.example.com/cornwall-cottages",
+        "rank": 1
+      },
+      {
+        "url": "https://www.example.com/cornwall-holidays",
+        "rank": 2
+      }
+    ]
+  }
+]
